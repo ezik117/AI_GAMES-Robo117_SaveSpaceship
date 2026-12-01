@@ -18,7 +18,7 @@ gdjs.PlanetCode.GDTypefaceMonoObjects1= [];
 gdjs.PlanetCode.GDMeteorRockObjects1= [];
 
 
-gdjs.PlanetCode.userFunc0x8bb448 = function GDJSInlineCode(runtimeScene) {
+gdjs.PlanetCode.userFunc0xab94a0 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 // Shared GDevelop event code. Coordinates are in the 1280 × 720 project space.
 const WIDTH = 1280;
@@ -206,6 +206,9 @@ function audioShared() {
     get enabled() { return this.musicEnabled || this.effectsEnabled; },
     unlock() {
       this.unlocked = true;
+      this.resumeAudio();
+    },
+    resumeAudio() {
       const context = globalThis.Howler?.ctx;
       if (context?.state === 'suspended' || context?.state === 'interrupted') {
         context.resume().then(() => this.startMusic(), () => {});
@@ -219,9 +222,9 @@ function audioShared() {
       sound.playSoundOnChannel('assets/sounds/' + name + '.wav',channel,false,volume,1);
     },
     startMusic() {
-      if (!this.unlocked || !this.musicEnabled) return;
+      if (!this.musicEnabled) return;
       const context = globalThis.Howler?.ctx;
-      if (context && context.state !== 'running') return;
+      if (context ? context.state !== 'running' : !this.unlocked) return;
       const loop = sound.getSoundOnChannel(0);
       if (!loop) sound.playSoundOnChannel('assets/music/low_orbit.wav',0,true,musicVolume,1);
       else if (loop.paused()) loop.play();
@@ -1617,7 +1620,7 @@ gdjs.PlanetCode.eventsList0 = function(runtimeScene) {
 {
 
 
-gdjs.PlanetCode.userFunc0x8bb448(runtimeScene);
+gdjs.PlanetCode.userFunc0xab94a0(runtimeScene);
 
 }
 
