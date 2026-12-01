@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Робот на неизвестной планете</title>
+    <link rel="icon" href="icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+	<style>
+		body {
+			margin: 0;
+            touch-action: none;
+            overscroll-behavior: none;
+			padding: 0;
+			background-color: #000000;
+            overflow: hidden;
+		}
+        #canvasArea {
+            margin-left: auto;
+            margin-right: auto;
+            overflow: hidden;
+        }
+
+        
+	</style>
+    <!-- Libs and GDJS core files : -->
+		<script src="libs/jshashtable.js?v=86a9e6f85d30" crossorigin="anonymous"></script>
+	<script src="logger.js?v=8d7dcb362e56" crossorigin="anonymous"></script>
+	<script src="gd.js?v=63d6752bbb9b" crossorigin="anonymous"></script>
+	<script src="libs/rbush.js?v=d8dfa5dfbc98" crossorigin="anonymous"></script>
+	<script src="AsyncTasksManager.js?v=5d1454a2b9bc" crossorigin="anonymous"></script>
+	<script src="inputmanager.js?v=b9307ecdd7c1" crossorigin="anonymous"></script>
+	<script src="jsonmanager.js?v=b419f5ed46d1" crossorigin="anonymous"></script>
+	<script src="Model3DManager.js?v=3afec3488c99" crossorigin="anonymous"></script>
+	<script src="ResourceLoader.js?v=a9ce78dcb828" crossorigin="anonymous"></script>
+	<script src="ResourceCache.js?v=2e1f804e4fb9" crossorigin="anonymous"></script>
+	<script src="timemanager.js?v=b559ac424106" crossorigin="anonymous"></script>
+	<script src="polygon.js?v=46e93b6c10a3" crossorigin="anonymous"></script>
+	<script src="runtimeobject.js?v=cec9f945d729" crossorigin="anonymous"></script>
+	<script src="profiler.js?v=265d19bc516d" crossorigin="anonymous"></script>
+	<script src="RuntimeInstanceContainer.js?v=c411223759e2" crossorigin="anonymous"></script>
+	<script src="runtimescene.js?v=cdce5b49edad" crossorigin="anonymous"></script>
+	<script src="scenestack.js?v=c220487c6806" crossorigin="anonymous"></script>
+	<script src="force.js?v=f1e88e8a4022" crossorigin="anonymous"></script>
+	<script src="RuntimeLayer.js?v=7e803a171adf" crossorigin="anonymous"></script>
+	<script src="layer.js?v=7ed0cbeac796" crossorigin="anonymous"></script>
+	<script src="RuntimeCustomObjectLayer.js?v=a9fd9481a046" crossorigin="anonymous"></script>
+	<script src="timer.js?v=b948c80d4ae3" crossorigin="anonymous"></script>
+	<script src="runtimewatermark.js?v=9d18bb872a05" crossorigin="anonymous"></script>
+	<script src="named-easings-manager.js?v=92bd34ef4175" crossorigin="anonymous"></script>
+	<script src="runtimegame.js?v=24a29a092518" crossorigin="anonymous"></script>
+	<script src="variable.js?v=fb9f9d0d9566" crossorigin="anonymous"></script>
+	<script src="variablescontainer.js?v=9bed86a3bd9a" crossorigin="anonymous"></script>
+	<script src="oncetriggers.js?v=d32cde51e7b9" crossorigin="anonymous"></script>
+	<script src="runtimebehavior.js?v=cc457b6f11c8" crossorigin="anonymous"></script>
+	<script src="SpriteAnimator.js?v=897418a8efc5" crossorigin="anonymous"></script>
+	<script src="spriteruntimeobject.js?v=9bd67a2f138d" crossorigin="anonymous"></script>
+	<script src="affinetransformation.js?v=ca5719554d2f" crossorigin="anonymous"></script>
+	<script src="CustomRuntimeObjectInstanceContainer.js?v=4cd7e7a801c5" crossorigin="anonymous"></script>
+	<script src="CustomRuntimeObject.js?v=68dd8bfc9755" crossorigin="anonymous"></script>
+	<script src="CustomRuntimeObject2D.js?v=b2ee7b50bff7" crossorigin="anonymous"></script>
+	<script src="indexeddb.js?v=3a2012705506" crossorigin="anonymous"></script>
+	<script src="events-tools/commontools.js?v=9de4dd67e516" crossorigin="anonymous"></script>
+	<script src="events-tools/variabletools.js?v=3e0b238b119c" crossorigin="anonymous"></script>
+	<script src="events-tools/runtimescenetools.js?v=79c86988f9e2" crossorigin="anonymous"></script>
+	<script src="events-tools/inputtools.js?v=cd35c9205fca" crossorigin="anonymous"></script>
+	<script src="events-tools/objecttools.js?v=511e93663250" crossorigin="anonymous"></script>
+	<script src="events-tools/cameratools.js?v=387bdea0edc9" crossorigin="anonymous"></script>
+	<script src="events-tools/soundtools.js?v=09f8d67cec20" crossorigin="anonymous"></script>
+	<script src="events-tools/storagetools.js?v=76cf02415ede" crossorigin="anonymous"></script>
+	<script src="events-tools/stringtools.js?v=1741188fb5da" crossorigin="anonymous"></script>
+	<script src="events-tools/windowtools.js?v=3b4194400c4c" crossorigin="anonymous"></script>
+	<script src="events-tools/networktools.js?v=ce99cb6a9f90" crossorigin="anonymous"></script>
+	<script src="splash/gd-logo-light.js?v=778eb50aa7e6" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi.js?v=53569cd70e37" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-filters-tools.js?v=d98afbfab194" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/runtimegame-pixi-renderer.js?v=7600aeef226c" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/runtimescene-pixi-renderer.js?v=f891796e9696" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/layer-pixi-renderer.js?v=c312ddfd61d3" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-image-manager.js?v=e0fe1c69b09c" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-bitmapfont-manager.js?v=704219c6665c" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/spriteruntimeobject-pixi-renderer.js?v=9dfa15cbb7ba" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/CustomRuntimeObject2DPixiRenderer.js?v=4b63bbf75dd3" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/DebuggerPixiRenderer.js?v=09462d3b2cb6" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/loadingscreen-pixi-renderer.js?v=33162e88a463" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-effects-manager.js?v=21380f3ddc63" crossorigin="anonymous"></script>
+	<script src="howler-sound-manager/howler.min.js?v=0a6eeb8765e9" crossorigin="anonymous"></script>
+	<script src="howler-sound-manager/howler-sound-manager.js?v=de17c860ab3b" crossorigin="anonymous"></script>
+	<script src="fontfaceobserver-font-manager/fontfaceobserver.js?v=3bd539b6e947" crossorigin="anonymous"></script>
+	<script src="fontfaceobserver-font-manager/fontfaceobserver-font-manager.js?v=3f1333f10dc6" crossorigin="anonymous"></script>
+	<script src="Extensions/TextObject/textruntimeobject-pixi-renderer.js?v=4bf6ba83d194" crossorigin="anonymous"></script>
+	<script src="Extensions/TextObject/textruntimeobject.js?v=bb173437a735" crossorigin="anonymous"></script>
+	<script src="object-capabilities/AnimatableBehavior.js?v=c59d9fa2aa6c" crossorigin="anonymous"></script>
+	<script src="object-capabilities/EffectBehavior.js?v=6bcf875c6e6b" crossorigin="anonymous"></script>
+	<script src="object-capabilities/FlippableBehavior.js?v=da3e0b38e85e" crossorigin="anonymous"></script>
+	<script src="object-capabilities/OpacityBehavior.js?v=229be2e22840" crossorigin="anonymous"></script>
+	<script src="object-capabilities/ResizableBehavior.js?v=2f0393e0a703" crossorigin="anonymous"></script>
+	<script src="object-capabilities/ScalableBehavior.js?v=edb278732862" crossorigin="anonymous"></script>
+	<script src="object-capabilities/TextContainerBehavior.js?v=0990bfe3fa1c" crossorigin="anonymous"></script>
+	<script src="code0.js?v=e02e0e6aef98" crossorigin="anonymous"></script>
+	<script src="code1.js?v=8f49ee94d30b" crossorigin="anonymous"></script>
+	<script src="code2.js?v=9e043d470446" crossorigin="anonymous"></script>
+	<script src="code3.js?v=af8c3b07135f" crossorigin="anonymous"></script>
+	<script src="code4.js?v=689a798186ad" crossorigin="anonymous"></script>
+	<script src="data.js?v=7d1be7d999f4" crossorigin="anonymous"></script>
+
+
+</head>
+<body>
+
+    
+	<script>
+
+    (function() {
+        //Check the game files were all loaded (in a preview, they can be exported
+        //again while this page is still loading them).
+        if (!gdjs.projectData) {
+            throw new Error(
+                "The game data was not loaded: some files of the game are missing or could not be read."
+            );
+        }
+
+        //Initialization
+        var game = new gdjs.RuntimeGame(gdjs.projectData, gdjs.runtimeGameOptions);
+
+        //Create a renderer
+        game.enableMetrics(false);
+        game.getRenderer().createStandardCanvas(document.body);
+
+        //Bind keyboards/mouse/touch events
+        game.getRenderer().bindStandardEvents(game.getInputManager(), window, document);
+
+        //Load all assets and start the game
+        game.loadAllAssets(function() {
+            game.startGameLoop();
+        });
+    })();
+
+	</script>
+</body>
+</html>

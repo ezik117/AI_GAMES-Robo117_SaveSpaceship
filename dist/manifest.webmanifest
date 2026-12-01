@@ -1,0 +1,21 @@
+{
+  "name": "ROBO-117. МИССИЯ: СПАСТИ КОРАБЛЬ",
+  "short_name": "Неизвестная планета",
+  "id": "com.invicat117.unknownplanet",
+  "description": "Исследовательский робот собирает энергоэлементы и уклоняется от метеоритов на неизвестной планете.",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
