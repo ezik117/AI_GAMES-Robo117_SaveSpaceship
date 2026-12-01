@@ -18,7 +18,7 @@ gdjs.MeteorFieldCode.GDTypefaceMonoObjects1= [];
 gdjs.MeteorFieldCode.GDMeteorRockObjects1= [];
 
 
-gdjs.MeteorFieldCode.userFunc0xa1d508 = function GDJSInlineCode(runtimeScene) {
+gdjs.MeteorFieldCode.userFunc0x8bb600 = function GDJSInlineCode(runtimeScene) {
 "use strict";
 // Shared GDevelop event code. Coordinates are in the 1280 × 720 project space.
 const WIDTH = 1280;
@@ -206,8 +206,9 @@ function audioShared() {
     get enabled() { return this.musicEnabled || this.effectsEnabled; },
     unlock() {
       this.unlocked = true;
-      if (typeof Howler !== 'undefined' && Howler.ctx?.state === 'suspended') {
-        Howler.ctx.resume().catch(() => {});
+      const context = globalThis.Howler?.ctx;
+      if (context?.state === 'suspended' || context?.state === 'interrupted') {
+        context.resume().then(() => this.startMusic(), () => {});
       }
     },
     fx(name, volume = 63) {
@@ -219,6 +220,8 @@ function audioShared() {
     },
     startMusic() {
       if (!this.unlocked || !this.musicEnabled) return;
+      const context = globalThis.Howler?.ctx;
+      if (context && context.state !== 'running') return;
       const loop = sound.getSoundOnChannel(0);
       if (!loop) sound.playSoundOnChannel('assets/music/low_orbit.wav',0,true,musicVolume,1);
       else if (loop.paused()) loop.play();
@@ -300,7 +303,6 @@ function setPointerHandler(handler) {
       if (canvas.setPointerCapture) {
         try { canvas.setPointerCapture(event.pointerId); } catch { /* window listeners keep tracking */ }
       }
-      audio.unlock();
       state.handler.down(...coords(event));
     }, {passive: false});
     window.addEventListener('pointermove', (event) => {
@@ -313,7 +315,12 @@ function setPointerHandler(handler) {
       state.active = null;
       if (event.cancelable) event.preventDefault();
       if (canceled) state.handler.cancel();
-      else state.handler.up(...coords(event));
+      else {
+        // A touch activates browser audio on release.
+        audio.unlock();
+        state.handler.up(...coords(event));
+        audio.startMusic();
+      }
     };
     window.addEventListener('pointerup', (event) => finish(event,false), {passive: false});
     window.addEventListener('pointercancel', (event) => finish(event,true));
@@ -1610,7 +1617,7 @@ gdjs.MeteorFieldCode.eventsList0 = function(runtimeScene) {
 {
 
 
-gdjs.MeteorFieldCode.userFunc0xa1d508(runtimeScene);
+gdjs.MeteorFieldCode.userFunc0x8bb600(runtimeScene);
 
 }
 
